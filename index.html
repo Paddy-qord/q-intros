@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#063a61">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Q · five introductions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #209fe1;
+      --navy: #25549f;
+      --tagline: #063a61;
+      --ink: #303740;
+      --wash: #eaf5fc;
+      --page: #f1f4f7;
+      --white: #fff;
+      --muted: #5b6773;
+      --line: #dbe1e8;
+      --card-line: #9fd3f1;
+      --font: "Source Sans 3", "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--page);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    button { font: inherit; cursor: pointer; }
+    .top {
+      position: sticky; top: 0; z-index: 8;
+      display: flex; align-items: center; gap: 10px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .top::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: var(--accent);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+    .brand strong { display: block; font-size: 16px; color: var(--navy); line-height: 1.1; }
+    .brand small { display: block; font-size: 11px; color: var(--tagline); }
+    .note {
+      margin: 8px 12px 0;
+      padding: 6px 10px;
+      background: #f7f0d8;
+      border: 1px solid #e4d5a0;
+      border-radius: 8px;
+      font-size: 11px; color: #6b5310; line-height: 1.4;
+    }
+    h1 { margin: 10px 14px 2px; font-size: 18px; color: var(--tagline); font-weight: 650; }
+    .lead { margin: 0 14px 8px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .theater {
+      margin: 0 12px;
+      background: linear-gradient(165deg, #04243f 0%, var(--tagline) 48%, #0a3d73 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(6, 58, 97, 0.18);
+      flex: 1 1 auto;
+      min-height: 280px;
+      display: flex; flex-direction: column;
+    }
+    .theater svg.stage {
+      flex: 1; width: 100%; height: 100%;
+      min-height: 360px;
+      display: block;
+    }
+    .voiceline {
+      position: absolute; left: 16px; right: 16px; bottom: 16px;
+      text-align: center; color: #fff; pointer-events: none;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 3;
+    }
+    .caption { z-index: 4; }
+    .voiceline-card {
+      display: inline-block;
+      background: rgba(4, 20, 40, 0.82);
+      border-radius: 12px;
+      padding: 10px 16px 12px;
+    }
+    .voiceline.is-on { opacity: 1; transform: none; }
+    .voiceline .hello {
+      margin: 0; font-weight: 300; font-size: clamp(28px, 8vw, 40px);
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .voiceline .hello b { font-weight: 600; letter-spacing: 0.18em; }
+    .voiceline .sub { margin: 8px 0 0; font-size: 14px; color: rgba(234,245,252,0.9); line-height: 1.4; }
+    .voiceline .tag { margin: 8px 0 0; font-size: 12px; color: rgba(234,245,252,0.7); }
+    .voiceline .hello, .voiceline .sub, .voiceline .tag {
+      text-shadow: 0 2px 14px rgba(4, 20, 40, 0.9);
+    }
+    .theater.is-link .voiceline { display: none; }
+    .caption {
+      position: absolute; left: 0; right: 0; top: 0; bottom: auto;
+      padding: 12px 14px 24px;
+      background: linear-gradient(rgba(4, 20, 40, 0.62), transparent);
+      color: #fff;
+      pointer-events: none;
+    }
+    .caption p#cap-desc { display: none; }
+    .caption .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 4px;
+    }
+    .caption h2 { margin: 0; font-size: 18px; font-weight: 650; }
+    .caption p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: rgba(234,245,252,0.9); }
+
+    .controls {
+      position: sticky; bottom: 0; z-index: 8;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(8px + var(--safe-bot));
+    }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+      padding: 0 0 8px;
+    }
+    .replay {
+      appearance: none; border: 0; border-radius: 10px;
+      background: var(--navy); color: #fff;
+      font-weight: 650; font-size: 14px;
+      padding: 12px 16px; min-height: 44px;
+    }
+    .replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .picks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 0;
+    }
+    .pick .d { display: none; }
+    @media (max-width: 719px) {
+      .lead { display: none; }
+      h1 { margin: 6px 14px 6px; font-size: 16px; }
+    }
+    @media (min-width: 720px) {
+      .picks { grid-template-columns: repeat(5, 1fr); }
+      .pick .d { display: block; }
+      .lead { font-size: 14px; }
+      h1 { font-size: 22px; }
+    }
+    .pick {
+      appearance: none; text-align: left;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 52px;
+      color: inherit;
+    }
+    .pick:hover { border-color: var(--accent); }
+    .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .pick[aria-pressed="true"] {
+      border-color: var(--navy);
+      background: var(--wash);
+      box-shadow: 0 0 0 3px rgba(37,84,159,0.12);
+    }
+    .pick .n {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--navy); margin: 0 0 2px;
+    }
+    .pick .t { margin: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
+    .pick .d { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"
+          d="M36.2 29.8 A 15.2 15.2 0 1 0 34.8 32.2 L 40.2 37.6"/>
+      </svg>
+      <div>
+        <strong>Q</strong>
+        <small>everything i do matters</small>
+      </div>
+    </div>
+  </header>
+
+  <p class="note">Preview only — not the live consultant bot. Tap a version below, or replay. Nothing is sent.</p>
+  <h1>Five introductions</h1>
+  <p class="lead">Q is named for Qord, and for a chord: the line that connects. These five takes play on that idea — a capital Q whose tail is the chord, and a web of connections that grows more valuable as it grows (Metcalfe’s law).</p>
+
+  <div class="theater" id="theater" aria-live="polite">
+    <svg class="stage" id="stage" viewBox="0 0 400 400" role="img" aria-label="Introduction animation"></svg>
+    <div class="voiceline" id="voiceline" aria-hidden="true">
+      <div class="voiceline-card">
+        <p class="hello">I’m <b>Q</b></p>
+        <p class="sub" id="voice-sub"></p>
+        <p class="tag">everything i do matters</p>
+      </div>
+    </div>
+    <div class="caption">
+      <p class="kicker" id="cap-kicker">Version 1</p>
+      <h2 id="cap-title">The chord</h2>
+      <p id="cap-desc"></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="bar">
+      <button type="button" class="replay" id="replay">Replay this introduction</button>
+    </div>
+    <div class="picks" id="picks"></div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const VERSIONS = [
+      {
+        id: "chord",
+        title: "The chord",
+        blurb: "The Q draws itself. Its tail becomes the connecting line.",
+        desc: "The capital Q is drawn, then its tail continues as a chord — a line that reaches out and makes a connection."
+      },
+      {
+        id: "network",
+        title: "The network",
+        blurb: "A web of nodes converges into the Q.",
+        desc: "Nodes appear and link up. As the web grows, it gathers into the letter Q — many connections becoming one mark."
+      },
+      {
+        id: "pluck",
+        title: "The pluck",
+        blurb: "A string is plucked; the ripple becomes Q.",
+        desc: "A single chord is plucked. The vibration ripples out, then settles into the Q, the tail still the string."
+      },
+      {
+        id: "exchange",
+        title: "Value exchange",
+        blurb: "Links light up; value travels the web.",
+        desc: "Around the Q, connections light and pulses move both ways — value exchanged across a growing network."
+      },
+      {
+        id: "link",
+        title: "The link",
+        blurb: "The Q’s tail extends to the work itself.",
+        desc: "The tail of the Q reaches out and joins three pieces of work: a card, a draft, and a document. Q is the connection to what needs closing."
+      }
+    ];
+
+    const CX = 200, CY = 168, R = 64, SW = 11;
+    const TAIL = 38 * Math.PI / 180;
+    const TAIL_LEN = 56;
+    const jx = () => CX + R * Math.cos(TAIL);
+    const jy = () => CY + R * Math.sin(TAIL);
+    const tailEnd = (len) => ({
+      x: CX + (R + len) * Math.cos(TAIL),
+      y: CY + (R + len) * Math.sin(TAIL)
+    });
+
+    function bodyPath() {
+      const start = TAIL + 0.22;
+      const end = TAIL + Math.PI * 2 - 0.04;
+      const sx = CX + R * Math.cos(start), sy = CY + R * Math.sin(start);
+      const ex = CX + R * Math.cos(end), ey = CY + R * Math.sin(end);
+      return "M " + sx + " " + sy + " A " + R + " " + R + " 0 1 1 " + ex + " " + ey;
+    }
+    function tailPath(len) {
+      const e = tailEnd(len);
+      return "M " + jx() + " " + jy() + " L " + e.x + " " + e.y;
+    }
+
+    const stage = document.getElementById("stage");
+    const SVG = "http://www.w3.org/2000/svg";
+    let abort = { n: 0 };
+
+    function el(name, attrs, parent) {
+      const n = document.createElementNS(SVG, name);
+      if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+      (parent || stage).appendChild(n);
+      return n;
+    }
+    function clear() {
+      while (stage.firstChild) stage.removeChild(stage.firstChild);
+    }
+    function wait(ms, tok) {
+      const t = reduced ? Math.min(ms, 70) : ms;
+      return new Promise(function (resolve, reject) {
+        const id = setTimeout(function () {
+          if (tok.n !== abort.n) reject(new Error("cancel"));
+          else resolve();
+        }, t);
+        // nothing else
+      });
+    }
+    function alive(tok) { return tok.n === abort.n; }
+
+    function defs() {
+      const d = el("defs");
+      d.innerHTML =
+        '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">' +
+        '<feGaussianBlur stdDeviation="3.5" result="b"/>' +
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+        '<radialGradient id="halo" cx="50%" cy="40%" r="50%">' +
+        '<stop offset="0%" stop-color="#209fe1" stop-opacity="0.28"/>' +
+        '<stop offset="100%" stop-color="#209fe1" stop-opacity="0"/>' +
+        '</radialGradient>';
+      el("circle", { cx: CX, cy: CY, r: 150, fill: "url(#halo)", opacity: "0", id: "halo" });
+    }
+
+    function drawQ(opts) {
+      opts = opts || {};
+      const g = el("g", { id: "qmark", filter: "url(#glow)" });
+      const body = el("path", {
+        d: bodyPath(), fill: "none", stroke: "#209fe1",
+        "stroke-width": SW, "stroke-linecap": "round", "stroke-linejoin": "round",
+        id: "q-body"
+      }, g);
+      const tail = el("path", {
+        d: tailPath(opts.tailLen || TAIL_LEN), fill: "none", stroke: "#209fe1",
+        "stroke-width": SW, "stroke-linecap": "round", "stroke-linejoin": "round",
+        id: "q-tail"
+      }, g);
+      return { g, body, tail };
+    }
+
+    function pathLen(path) {
+      try { return path.getTotalLength(); } catch (e) { return 400; }
+    }
+
+    function strokeDraw(path, ms, delay, tok) {
+      const L = pathLen(path);
+      path.style.strokeDasharray = String(L);
+      path.style.strokeDashoffset = String(L);
+      if (reduced) {
+        path.style.strokeDashoffset = "0";
+        return Promise.resolve();
+      }
+      const anim = path.animate(
+        [{ strokeDashoffset: L }, { strokeDashoffset: 0 }],
+        { duration: ms, delay: delay || 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      );
+      return anim.finished.catch(function () {});
+    }
+
+    function fadeIn(node, ms, from) {
+      node.style.opacity = from == null ? "0" : String(from);
+      const anim = node.animate(
+        [{ opacity: node.style.opacity || 0 }, { opacity: 1 }],
+        { duration: reduced ? 80 : ms, easing: "ease", fill: "forwards" }
+      );
+      return anim.finished.catch(function () {});
+    }
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function tween(node, from, to, ms, delay) {
+      ms = reduced ? Math.min(ms, 90) : ms;
+      delay = reduced ? 0 : (delay || 0);
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          const keys = Object.keys(to);
+          const t0 = performance.now();
+          function frame(now) {
+            const t = Math.min(1, (now - t0) / ms);
+            const e = easeOut(t);
+            for (let i = 0; i < keys.length; i++) {
+              const k = keys[i];
+              const a = from[k], b = to[k];
+              if (typeof b === "number") node.setAttribute(k, String(a + (b - a) * e));
+            }
+            if (t < 1) requestAnimationFrame(frame);
+            else resolve();
+          }
+          requestAnimationFrame(frame);
+        }, delay);
+      });
+    }
+
+    const voice = document.getElementById("voiceline");
+    const voiceSub = document.getElementById("voice-sub");
+    function words(sub) {
+      voiceSub.textContent = sub || "";
+      voice.classList.add("is-on");
+      voice.setAttribute("aria-hidden", "false");
+      const halo = document.getElementById("halo");
+      if (halo) fadeIn(halo, 800, 0);
+    }
+    function hideWords() {
+      voice.classList.remove("is-on");
+      voice.setAttribute("aria-hidden", "true");
+    }
+
+    /* ---------- Version 1: The chord ---------- */
+    async function animChord(tok) {
+      defs();
+      const q = drawQ({ tailLen: TAIL_LEN * 1.55 });
+      await strokeDraw(q.body, 900, 0, tok);
+      if (!alive(tok)) return;
+      await strokeDraw(q.tail, 800, 0, tok);
+      if (!alive(tok)) return;
+      const e = tailEnd(TAIL_LEN * 1.55);
+      const node = el("circle", { cx: e.x, cy: e.y, r: 0, fill: "#eaf5fc", stroke: "#209fe1", "stroke-width": "2.5" });
+      tween(node, { r: 0 }, { r: 7 }, 450, 0);
+      await wait(280, tok);
+      if (!alive(tok)) return;
+      // a second connection peels off the chord
+      const mid = tailEnd(TAIL_LEN * 0.7);
+      const n2 = { x: mid.x + 62, y: mid.y + 18 };
+      const link = el("path", {
+        d: "M " + mid.x + " " + mid.y + " Q " + (mid.x + 28) + " " + (mid.y + 36) + " " + n2.x + " " + n2.y,
+        fill: "none", stroke: "#9fd3f1", "stroke-width": "2.2", "stroke-linecap": "round"
+      });
+      const c2 = el("circle", { cx: n2.x, cy: n2.y, r: 0, fill: "#209fe1" });
+      await strokeDraw(link, 600, 0, tok);
+      if (!alive(tok)) return;
+      tween(c2, { r: 0 }, { r: 5 }, 350, 0);
+      await wait(400, tok);
+      if (!alive(tok)) return;
+      words("A chord that connects.");
+    }
+
+    /* ---------- Version 2: The network ---------- */
+    async function animNetwork(tok) {
+      defs();
+      const N = 14;
+      const nodes = [];
+      // stable pseudo-random scatter
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * Math.PI * 2 + 0.4;
+        const rad = 118 + ((i * 47) % 80);
+        nodes.push({
+          x: CX + Math.cos(a) * rad * 0.95,
+          y: CY + 20 + Math.sin(a) * rad * 0.85,
+          // target on Q
+          t: (function () {
+            if (i % 5 === 0) {
+              const e = tailEnd(20 + (i * 7) % TAIL_LEN);
+              return e;
+            }
+            const ang = TAIL + 0.3 + (i / N) * Math.PI * 1.85;
+            return { x: CX + R * Math.cos(ang), y: CY + R * Math.sin(ang) };
+          })()
+        });
+      }
+      const layer = el("g", { id: "net" });
+      const edges = [];
+      // connect each to two neighbours (growing web)
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 155) {
+            const line = el("line", {
+              x1: nodes[i].x, y1: nodes[i].y, x2: nodes[j].x, y2: nodes[j].y,
+              stroke: "rgba(159,211,241,0.0)", "stroke-width": "1.2"
+            }, layer);
+            edges.push({ line, i, j });
+          }
+        }
+      }
+      const circles = nodes.map(function (n) {
+        const c = el("circle", { cx: n.x, cy: n.y, r: 0, fill: "#eaf5fc", stroke: "#209fe1", "stroke-width": "1.6" }, layer);
+        return c;
+      });
+      // appear
+      circles.forEach(function (c, i) {
+        tween(c, { r: 0 }, { r: 5 }, 400, i * 55);
+      });
+      await wait(reduced ? 80 : 500, tok);
+      if (!alive(tok)) return;
+      edges.forEach(function (e, k) {
+        e.line.style.stroke = "rgba(159,211,241,0)";
+        e.line.animate(
+          [{ stroke: "rgba(159,211,241,0)" }, { stroke: "rgba(159,211,241,0.55)" }],
+          { duration: reduced ? 80 : 500, delay: reduced ? 0 : 80 + k * 25, fill: "forwards" }
+        );
+      });
+      await wait(reduced ? 80 : 1100, tok);
+      if (!alive(tok)) return;
+      // converge
+      const dur = reduced ? 120 : 1200;
+      circles.forEach(function (c, i) {
+        const n = nodes[i];
+        tween(c, { cx: n.x, cy: n.y, r: 5 }, { cx: n.t.x, cy: n.t.y, r: 3 }, dur, 0);
+      });
+      edges.forEach(function (e) {
+        const a = nodes[e.i], b = nodes[e.j];
+        tween(e.line, { x1: a.x, y1: a.y, x2: b.x, y2: b.y }, { x1: a.t.x, y1: a.t.y, x2: b.t.x, y2: b.t.y }, dur, 0);
+        e.line.animate(
+          [{ stroke: "rgba(159,211,241,0.55)" }, { stroke: "rgba(159,211,241,0)" }],
+          { duration: dur, fill: "forwards" }
+        );
+      });
+      await wait(dur - 180, tok);
+      if (!alive(tok)) return;
+      const q = drawQ({});
+      q.g.style.opacity = "0";
+      fadeIn(q.g, 500);
+      layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 80 : 500, fill: "forwards" });
+      await wait(500, tok);
+      if (!alive(tok)) return;
+      words("Every new connection makes the web more valuable.");
+    }
+
+    /* ---------- Version 3: The pluck ---------- */
+    async function animPluck(tok) {
+      defs();
+      const x1 = 46, x2 = 354, y0 = 220;
+      const string = el("path", {
+        d: "M " + x1 + " " + y0 + " Q " + CX + " " + y0 + " " + x2 + " " + y0,
+        fill: "none", stroke: "#209fe1", "stroke-width": "5", "stroke-linecap": "round", id: "string"
+      });
+      string.style.opacity = "0";
+      await fadeIn(string, 400);
+      if (!alive(tok)) return;
+      await wait(200, tok);
+      if (!alive(tok)) return;
+      // pluck oscillation
+      const pluckMs = reduced ? 200 : 1100;
+      const start = performance.now();
+      await new Promise(function (resolve) {
+        function frame(now) {
+          if (!alive(tok)) return resolve();
+          const t = (now - start) / pluckMs;
+          if (t >= 1) {
+            string.setAttribute("d", "M " + x1 + " " + y0 + " Q " + CX + " " + y0 + " " + x2 + " " + y0);
+            return resolve();
+          }
+          const amp = 46 * Math.exp(-3.2 * t) * Math.cos(t * Math.PI * 6);
+          string.setAttribute("d", "M " + x1 + " " + y0 + " Q " + CX + " " + (y0 + amp) + " " + x2 + " " + y0);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+      if (!alive(tok)) return;
+      // ripples
+      for (let i = 0; i < 3; i++) {
+        const c = el("circle", { cx: CX, cy: y0, r: 8, fill: "none", stroke: "rgba(32,159,225,0.7)", "stroke-width": "2" });
+        c.style.opacity = "0.7";
+        tween(c, { r: 8 }, { r: 120 + i * 24 }, 1100, i * 180);
+        c.animate(
+          [{ opacity: 0.7 }, { opacity: 0 }],
+          { duration: reduced ? 120 : 1100, delay: reduced ? 0 : i * 180, easing: "ease-out", fill: "forwards" }
+        );
+      }
+      await wait(reduced ? 80 : 400, tok);
+      if (!alive(tok)) return;
+      // morph string into Q: fade string, draw Q
+      string.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 80 : 450, fill: "forwards" });
+      const q = drawQ({});
+      await strokeDraw(q.body, 800, 0, tok);
+      if (!alive(tok)) return;
+      await strokeDraw(q.tail, 500, 0, tok);
+      if (!alive(tok)) return;
+      await wait(250, tok);
+      if (!alive(tok)) return;
+      words("One pluck. The whole chord answers.");
+    }
+
+    /* ---------- Version 4: Value exchange ---------- */
+    async function animExchange(tok) {
+      defs();
+      const q = drawQ({});
+      await strokeDraw(q.body, 700, 0, tok);
+      if (!alive(tok)) return;
+      await strokeDraw(q.tail, 450, 0, tok);
+      if (!alive(tok)) return;
+      const rings = [
+        { n: 6, rad: 118, start: 0.2 },
+        { n: 10, rad: 168, start: 0.8 }
+      ];
+      const layer = el("g", { id: "web" });
+      const allNodes = [];
+      const allEdges = [];
+      rings.forEach(function (ring, ri) {
+        for (let i = 0; i < ring.n; i++) {
+          const a = (i / ring.n) * Math.PI * 2 + ri * 0.18;
+          const p = { x: CX + Math.cos(a) * ring.rad, y: CY + 8 + Math.sin(a) * ring.rad * 0.9 };
+          allNodes.push(p);
+          const line = el("line", {
+            x1: CX, y1: CY, x2: p.x, y2: p.y,
+            stroke: "rgba(159,211,241,0)", "stroke-width": "1.15"
+          }, layer);
+          const c = el("circle", { cx: p.x, cy: p.y, r: 0, fill: "#eaf5fc", stroke: "#209fe1", "stroke-width": "1.5" }, layer);
+          allEdges.push({ line, c, p, delay: (reduced ? 0 : 200) + ri * 500 + i * 70 });
+        }
+      });
+      // a few outer-to-outer links (Metcalfe density)
+      for (let i = 0; i < allNodes.length; i++) {
+        const j = (i + 2) % allNodes.length;
+        if (i < 6 && j >= 6) {
+          const line = el("line", {
+            x1: allNodes[i].x, y1: allNodes[i].y, x2: allNodes[j].x, y2: allNodes[j].y,
+            stroke: "rgba(159,211,241,0)", "stroke-width": "0.9"
+          }, layer);
+          allEdges.push({ line: line, c: null, p: allNodes[j], delay: 900 + i * 40, peer: true });
+        }
+      }
+      allEdges.forEach(function (e) {
+        e.line.animate(
+          [{ stroke: "rgba(159,211,241,0)" }, { stroke: e.peer ? "rgba(159,211,241,0.35)" : "rgba(159,211,241,0.55)" }],
+          { duration: reduced ? 80 : 420, delay: e.delay, fill: "forwards" }
+        );
+        if (e.c) {
+          tween(e.c, { r: 0 }, { r: 4.5 }, 380, e.delay);
+        }
+      });
+      await wait(reduced ? 80 : 1400, tok);
+      if (!alive(tok)) return;
+      // pulses of value along primary spokes
+      function pulse(from, to, delay) {
+        const d = el("circle", { r: 3.2, fill: "#fff", cx: from.x, cy: from.y }, layer);
+        d.style.opacity = "0";
+        const ms = reduced ? 200 : 1100;
+        setTimeout(function () {
+          const t0 = performance.now();
+          function frame(now) {
+            const t = Math.min(1, (now - t0) / ms);
+            const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            d.setAttribute("cx", from.x + (to.x - from.x) * e);
+            d.setAttribute("cy", from.y + (to.y - from.y) * e);
+            d.style.opacity = t < 0.08 ? String(t / 0.08) : t > 0.9 ? String((1 - t) / 0.1) : "1";
+            if (t < 1) requestAnimationFrame(frame);
+            else if (d.parentNode) d.parentNode.removeChild(d);
+          }
+          requestAnimationFrame(frame);
+        }, reduced ? 0 : delay);
+      }
+      for (let k = 0; k < 6; k++) {
+        const p = allNodes[k];
+        pulse({ x: CX, y: CY }, p, k * 90);
+        pulse(p, { x: CX, y: CY }, 400 + k * 90);
+      }
+      await wait(reduced ? 80 : 1600, tok);
+      if (!alive(tok)) return;
+      words("Value moves along every connection.");
+    }
+
+    /* ---------- Version 5: The link ---------- */
+    async function animLink(tok) {
+      defs();
+      const q = drawQ({ tailLen: TAIL_LEN * 0.85 });
+      await strokeDraw(q.body, 800, 0, tok);
+      if (!alive(tok)) return;
+      await strokeDraw(q.tail, 400, 0, tok);
+      if (!alive(tok)) return;
+      const cards = [
+        { label: "A card to close", x: 78, y: 332, w: 110 },
+        { label: "A draft to review", x: 200, y: 362, w: 126 },
+        { label: "A document needed", x: 322, y: 332, w: 128 }
+      ];
+      const start = tailEnd(TAIL_LEN * 0.85);
+      const layer = el("g", { id: "cards" });
+      for (let i = 0; i < cards.length; i++) {
+        const c = cards[i];
+        const path = el("path", {
+          d: "M " + start.x + " " + start.y + " Q " + (start.x + (c.x - start.x) * 0.4) + " " + (start.y + 70) + " " + c.x + " " + (c.y - 28),
+          fill: "none", stroke: "#9fd3f1", "stroke-width": "2.2", "stroke-linecap": "round"
+        }, layer);
+        await strokeDraw(path, 520, 0, tok);
+        if (!alive(tok)) return;
+        const g = el("g", {}, layer);
+        const w = c.w, h = 36;
+        const rec = el("rect", {
+          x: c.x - w / 2, y: c.y - h / 2, width: w, height: h, rx: 8,
+          fill: "#eaf5fc", stroke: "#209fe1", "stroke-width": "1.5"
+        }, g);
+        const tx = el("text", {
+          x: c.x, y: c.y + 4, "text-anchor": "middle", fill: "#063a61",
+          "font-family": "Source Sans 3, Avenir Next, Segoe UI, sans-serif",
+          "font-size": "10", "font-weight": "650"
+        }, g);
+        tx.textContent = c.label;
+        g.style.opacity = "0";
+        fadeIn(g, 350);
+        await wait(reduced ? 40 : 120, tok);
+        if (!alive(tok)) return;
+      }
+      await wait(300, tok);
+      if (!alive(tok)) return;
+      words("I connect you to what needs closing.");
+    }
+
+    const RUN = {
+      chord: animChord,
+      network: animNetwork,
+      pluck: animPluck,
+      exchange: animExchange,
+      link: animLink
+    };
+
+    let current = "chord";
+
+    function setCaption(v) {
+      const i = VERSIONS.findIndex(function (x) { return x.id === v.id; });
+      document.getElementById("cap-kicker").textContent = "Version " + (i + 1) + " of 5";
+      document.getElementById("cap-title").textContent = v.title;
+      document.getElementById("cap-desc").textContent = v.desc;
+      document.querySelectorAll(".pick").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-id") === v.id ? "true" : "false");
+      });
+    }
+
+    function play(id) {
+      const v = VERSIONS.find(function (x) { return x.id === id; }) || VERSIONS[0];
+      current = v.id;
+      abort.n += 1;
+      const tok = { n: abort.n };
+      hideWords();
+      document.getElementById("theater").classList.toggle("is-link", v.id === "link");
+      clear();
+      setCaption(v);
+      const run = RUN[v.id];
+      Promise.resolve()
+        .then(function () { return run(tok); })
+        .catch(function (e) { if (e && e.message !== "cancel") console.warn(e); });
+    }
+
+    const picks = document.getElementById("picks");
+    VERSIONS.forEach(function (v, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.setAttribute("data-id", v.id);
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.innerHTML = '<p class="n">Version ' + (i + 1) + '</p><p class="t">' + v.title + '</p><p class="d">' + v.blurb + "</p>";
+      b.addEventListener("click", function () { play(v.id); });
+      picks.appendChild(b);
+    });
+    document.getElementById("replay").addEventListener("click", function () { play(current); });
+
+    const params = new URLSearchParams(location.search);
+    const start = params.get("v") || "chord";
+    play(start);
+  })();
+  </script>
+</body>
+</html>
